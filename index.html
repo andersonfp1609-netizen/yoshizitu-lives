@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoshizitu | Gaming Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #e63946;
+            --accent: #d4af37;
+            --bg: #f8f9fa;
+            --surface: #ffffff;
+            --text-main: #1a1a1a;
+            --text-dim: #666666;
+            --glass: rgba(0, 0, 0, 0.05);
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --pix-color: #32bcad;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark-theme {
+            --bg: #0a0a0b;
+            --surface: #141416;
+            --text-main: #f8f9fa;
+            --text-dim: #a0a0a5;
+            --glass: rgba(255, 255, 255, 0.03);
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: var(--transition); }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        nav {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .nav-logo { font-weight: 800; letter-spacing: 2px; color: var(--text-main); text-decoration: none; }
+
+        .hero { padding: 160px 5% 60px; text-align: center; }
+        .hero-logo { width: 110px; height: 110px; border-radius: 50%; border: 2px solid var(--glass); margin-bottom: 20px; object-fit: cover; }
+        .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
+
+        .social-pills { display: flex; justify-content: center; gap: 15px; margin-top: 25px; }
+        .pill { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-size: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .pill-twitch { background: #9146ff; }
+        .pill-discord { background: #5865f2; }
+        .pill-insta { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .pill:hover { transform: translateY(-5px); filter: brightness(1.1); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 5%; display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 30px; }
+        .card { background: var(--surface); border-radius: 24px; padding: 30px; border: 1px solid var(--glass); box-shadow: var(--shadow); margin-bottom: 30px; }
+
+        /* Banner de Apoio - Live Pix */
+        .support-banner {
+            background: linear-gradient(135deg, #1d1d1f, #2d2d2f);
+            color: white;
+            padding: 35px;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid var(--pix-color);
+            position: relative;
+            overflow: hidden;
+        }
+        .support-banner::before { content: 'PIX'; position: absolute; right: -10px; top: -10px; font-size: 5rem; font-weight: 900; opacity: 0.05; font-style: italic; }
+        .btn-pix { display: inline-block; background: var(--pix-color); color: white; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 700; margin-top: 15px; box-shadow: 0 4px 15px rgba(50, 188, 173, 0.3); }
+        .btn-pix:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        .tool-banner {
+            background: linear-gradient(135deg, var(--primary), #9146ff);
+            color: white;
+            padding: 35px;
+            border-radius: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .btn-tool { display: inline-block; background: white; color: black; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 700; margin-top: 15px; }
+
+        /* Estilo da Agenda */
+        .agenda-card { background: var(--glass); padding: 18px; border-radius: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid transparent; }
+        .agenda-card:hover { border-color: var(--primary); }
+        .day-label { color: var(--primary); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+        .game-label { display: block; font-weight: 600; font-size: 1.05rem; }
+        .time-label { font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+
+        #theme-toggle { position: fixed; bottom: 30px; left: 30px; width: 50px; height: 50px; border-radius: 50%; background: var(--text-main); color: var(--bg); border: none; cursor: pointer; z-index: 1001; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+
+        @media (max-width: 800px) { .container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="nav-logo">YOSHIZITU</a>
+    </nav>
+
+    <button id="theme-toggle"><i class="fa-solid fa-circle-half-stroke"></i></button>
+
+    <section class="hero">
+        <img src=https://i.postimg.cc/yNYqwF2N/Gemini-Generated-Image-vtgi6pvtgi6pvtgi.png alt="Yoshizitu Logo" class="hero-logo">
+        <h1>Yoshizitu</h1>
+        <p>Do PS2 ao Topo do Ranking.</p>
+        
+        <div class="social-pills">
+            <a href="https://www.twitch.tv/yoshizitu" target="_blank" class="pill pill-twitch" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
+            <a href="https://www.instagram.com/yoshizitox/" target="_blank" class="pill pill-insta" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://discord.com/invite/T2uE2CE5pf" target="_blank" class="pill pill-discord" title="Discord"><i class="fa-brands fa-discord"></i></a>
+        </div>
+    </section>
+
+    <div class="container">
+        <main>
+            <div class="support-banner">
+                <h3>Apoie as Lives 🚀</h3>
+                <p>Curte o conteúdo? Contribua para a melhoria do canal via Live Pix!</p>
+                <a href="https://pixgg.com/yoshizitu" target="_blank" class="btn-pix"><i class="fa-solid fa-qrcode"></i> Enviar um Pix</a>
+            </div>
+
+            <div class="tool-banner">
+                <h3>Calculadora de Sensibilidade</h3>
+                <p>Otimize sua precisão no Blood Strike.</p>
+                <a href="https://calculadora-blood-strike.vercel.app/" target="_blank" class="btn-tool">Calcular Agora</a>
+            </div>
+
+            <div class="card">
+                <h2>Conteúdo do Canal</h2>
+                <p style="color: var(--text-dim)">Lives diárias com foco em gameplays competitivas e nostálgicas. Especialista em Bomba Patch, Blood Strike e clássicos de PS2 no modo história.</p>
+            </div>
+        </main>
+
+        <aside>
+            <div class="card">
+                <h2>Agenda Semanal</h2>
+                <div id="agenda-container"></div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Lógica de Tema
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) body.classList.add('dark-theme');
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            localStorage.setItem('theme', body.classList.contains('dark-theme') ? 'dark' : 'light');
+        });
+
+        // Agenda Automática (Fev 2026)
+        const schedule = [
+            { d: "2026-02-02", day: "Segunda", game: "Blood Strike", time: "18:00 - 22:00" },
+            { d: "2026-02-03", day: "Terça", game: "PS2 Modo História", time: "18:00 - 22:00" },
+            { d: "2026-02-04", day: "Quarta", game: "Bomba Patch (Brasil)", time: "18:00 - 22:00" },
+            { d: "2026-02-05", day: "Quinta", game: "Skullgirls", time: "18:00 - 22:00" },
+            { d: "2026-02-06", day: "Sexta", game: "Blood Strike", time: "18:00 - 22:00" },
+            { d: "2026-02-09", day: "Segunda", game: "Blood Strike", time: "18:00 - 22:00" },
+            { d: "2026-02-11", day: "Quarta", game: "Bomba Patch (Liberta)", time: "18:00 - 22:00" },
+            { d: "2026-02-12", day: "Quinta", game: "Stumble Guys", time: "18:00 - 22:00" },
+            { d: "2026-02-13", day: "Sexta", game: "Blood Strike", time: "18:00 - 22:00" },
+            { d: "2026-02-16", day: "Segunda", game: "Blood Strike", time: "18:00 - 22:00" },
+            { d: "2026-02-18", day: "Quarta", game: "Bomba Patch (Brasil)", time: "18:00 - 22:00" },
+            { d: "2026-02-25", day: "Quarta", game: "Bomba Patch (Liberta)", time: "18:00 - 22:00" }
+        ];
+
+        function getWeek(d) {
+            d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+            return Math.ceil((((d - new Date(Date.UTC(d.getUTCFullYear(), 0, 1))) / 86400000) + 1) / 7);
+        }
+
+        function render() {
+            const container = document.getElementById('agenda-container');
+            const currentWeek = getWeek(new Date());
+            const filtered = schedule.filter(i => getWeek(new Date(i.d + "T12:00:00")) === currentWeek);
+            container.innerHTML = filtered.length ? filtered.map(i => `
+                <div class="agenda-card">
+                    <div>
+                        <span class="day-label">${i.day}</span>
+                        <span class="game-label">${i.game}</span>
+                    </div>
+                    <span class="time-label">${i.time}</span>
+                </div>
+            `).join('') : '<p style="text-align:center; color:var(--text-dim)">Aguardando novas lives!</p>';
+        }
+        render();
+    </script>
+</body>
+</html>
